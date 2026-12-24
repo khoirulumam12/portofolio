@@ -3,8 +3,21 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portofolio Khoirul Umam - Lulusan S1 Teknik Informatika, Web & Backend Developer" />
+    <meta name="description" content="Portofolio Khoirul Umam — Lulusan S1 Teknik Informatika Universitas Pamulang, Web & Backend Developer (PHP, Go/Gin, MySQL, Docker)." />
     <meta name="author" content="Khoirul Umam" />
+    <meta name="theme-color" content="#090d16" />
+
+    <!-- Open Graph / Preview Share (WhatsApp, LinkedIn, Telegram) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://khoirulumam12.github.io/portofolio/" />
+    <meta property="og:title" content="Khoirul Umam — Web & Backend Developer" />
+    <meta property="og:description" content="Lulusan S1 Teknik Informatika (IPK 3.41). Proyek web, REST API berbasis Go (Gin) & PHP, MySQL, unit testing, dan Docker." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/khoirulumam12/uptime-monitor/main/docs/dashboard.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Khoirul Umam — Web & Backend Developer" />
+    <meta name="twitter:description" content="Lulusan S1 Teknik Informatika (IPK 3.41). Web, Backend API (PHP, Go/Gin), MySQL & Docker." />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/khoirulumam12/uptime-monitor/main/docs/dashboard.png" />
+
     <title>Khoirul Umam — Web & Backend Developer</title>
 
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
@@ -42,21 +55,52 @@
             color: #f3f4f6;
         }
         .glass-nav {
-            background: rgba(9, 13, 22, 0.75);
+            background: rgba(9, 13, 22, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
         .hero-glow {
-            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(9, 13, 22, 0) 65%);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(9, 13, 22, 0) 62%),
+                radial-gradient(circle at 80% 25%, rgba(34, 211, 238, 0.08) 0%, rgba(9, 13, 22, 0) 45%);
+        }
+        .hero-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+            background-size: 26px 26px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
         }
         .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
         }
         .card-hover:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
             border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.15);
+            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.16);
+        }
+        .nav-link-active {
+            color: #38bdf8 !important;
+        }
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-hidden,
+            .reveal-visible {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .card-hover:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -70,37 +114,41 @@
             </a>
 
             <!-- Desktop Menu -->
-            <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <li><a href="#about" class="hover:text-sky-400 transition">Tentang</a></li>
-                <li><a href="#skills" class="hover:text-sky-400 transition">Keahlian</a></li>
-                <li><a href="#portfolio" class="hover:text-sky-400 transition">Portofolio</a></li>
+            <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <li><a href="#about" data-nav="about" class="hover:text-sky-400 transition">Tentang</a></li>
+                <li><a href="#experience" data-nav="experience" class="hover:text-sky-400 transition">Pengalaman</a></li>
+                <li><a href="#skills" data-nav="skills" class="hover:text-sky-400 transition">Keahlian</a></li>
+                <li><a href="#portfolio" data-nav="portfolio" class="hover:text-sky-400 transition">Portofolio</a></li>
                 <li>
-                    <a href="#contact" class="px-4 py-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/30 hover:bg-sky-500 hover:text-white transition">
+                    <a href="#contact" class="px-4 py-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/30 hover:bg-sky-500 hover:text-slate-950 font-semibold transition">
                         Kontak
                     </a>
                 </li>
             </ul>
 
             <!-- Mobile Menu Button -->
-            <button id="menuBtn" class="md:hidden text-slate-300 hover:text-white text-2xl focus:outline-none" aria-label="Toggle Menu">
-                <i class="bi bi-list"></i>
+            <button id="menuBtn" type="button" class="md:hidden text-slate-300 hover:text-white text-2xl focus:outline-none" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
+                <i id="menuIcon" class="bi bi-list"></i>
             </button>
         </div>
 
         <!-- Mobile Dropdown -->
         <div id="mobileMenu" class="hidden md:hidden px-6 pb-5 pt-2 border-t border-slate-800/80 bg-[#090d16]">
             <ul class="flex flex-col gap-4 text-sm font-medium text-slate-300">
-                <li><a href="#about" class="block hover:text-sky-400">Tentang</a></li>
-                <li><a href="#skills" class="block hover:text-sky-400">Keahlian</a></li>
-                <li><a href="#portfolio" class="block hover:text-sky-400">Portofolio</a></li>
-                <li><a href="#contact" class="block text-sky-400 font-semibold">Hubungi Saya</a></li>
+                <li><a href="#about" class="block hover:text-sky-400 mobile-link">Tentang</a></li>
+                <li><a href="#experience" class="block hover:text-sky-400 mobile-link">Pengalaman</a></li>
+                <li><a href="#skills" class="block hover:text-sky-400 mobile-link">Keahlian</a></li>
+                <li><a href="#portfolio" class="block hover:text-sky-400 mobile-link">Portofolio</a></li>
+                <li><a href="#contact" class="block text-sky-400 font-semibold mobile-link">Hubungi Saya</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative pt-32 pb-20 md:pt-44 md:pb-32 hero-glow overflow-hidden">
-        <div class="max-w-4xl mx-auto px-6 text-center">
+    <header class="relative pt-32 pb-20 md:pt-44 md:pb-28 hero-glow overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 hero-grid" aria-hidden="true"></div>
+
+        <div class="relative max-w-4xl mx-auto px-6 text-center">
             <!-- Status Badge -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-6">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -108,36 +156,54 @@
             </div>
 
             <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-                Halo, Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Khoirul Umam</span>
+                Halo, Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">Khoirul Umam</span>
                 <span class="block text-2xl sm:text-3xl md:text-4xl font-bold text-slate-300 mt-2">
                     Web & Backend Developer
                 </span>
             </h1>
 
-            <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-10">
-                Lulusan S1 Teknik Informatika dari <strong class="text-slate-200 font-semibold">Universitas Pamulang (IPK 3.41)</strong> dengan minat dan keahlian di bidang pengembangan perangkat lunak dan manajemen basis data. Memiliki pengalaman langsung sebagai <strong class="text-slate-200 font-semibold">IT Software Developer Intern</strong> dalam merancang, mengembangkan, dan memelihara sistem informasi operasional, serta didukung latar belakang analisis sistem dari pengalaman magang sebelumnya. Menguasai pengembangan web dan backend (<strong class="text-slate-200 font-semibold">PHP, Go/Gin, MySQL, HTML/CSS/JavaScript</strong>), perancangan struktur database, serta pengujian aplikasi untuk memastikan performa sistem yang optimal.
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-9">
+                Lulusan S1 Teknik Informatika dari <strong class="text-slate-200 font-semibold">Universitas Pamulang (IPK 3.41)</strong> dengan keahlian di bidang pengembangan web, backend REST API, dan manajemen basis data. Berpengalaman sebagai <strong class="text-slate-200 font-semibold">IT Software Developer Intern</strong> serta <strong class="text-slate-200 font-semibold">IT System Analyst Intern</strong>, dengan fokus teknologi <strong class="text-slate-200 font-semibold">PHP, Go (Gin), MySQL, HTML/CSS/JavaScript</strong>, dan <strong class="text-slate-200 font-semibold">Docker</strong>.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
                 <a href="#portfolio" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-sky-500/25">
                     <i class="bi bi-folder2-open text-base"></i> Lihat Proyek Web
                 </a>
+                <a href="case-study-uptime.html" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold text-sm transition flex items-center justify-center gap-2">
+                    <i class="bi bi-activity text-base"></i> Studi Kasus Terbaru
+                </a>
                 <a href="assets/CV-KhoirulUmam.pdf" download class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2">
-                    <i class="bi bi-download text-base"></i> Download CV (PDF)
+                    <i class="bi bi-download text-base"></i> Download CV
+                </a>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="flex items-center justify-center gap-5 text-xs font-mono text-slate-400">
+                <a href="https://github.com/khoirulumam12" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5">
+                    <i class="bi bi-github text-sm"></i> GitHub
+                </a>
+                <span class="text-slate-700">•</span>
+                <a href="https://wa.me/6289630699164" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition flex items-center gap-1.5">
+                    <i class="bi bi-whatsapp text-sm"></i> WhatsApp
+                </a>
+                <span class="text-slate-700">•</span>
+                <a href="mailto:khoirulumam1217@gmail.com" class="hover:text-sky-400 transition flex items-center gap-1.5">
+                    <i class="bi bi-envelope text-sm"></i> Email
                 </a>
             </div>
         </div>
     </header>
 
     <!-- About Section (Bento Grid) -->
-    <section id="about" class="py-20 border-t border-slate-800/60">
+    <section id="about" class="py-20 border-t border-slate-800/60 scroll-mt-20">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="mb-12">
-                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 01. Profil & Pengalaman</p>
+            <div class="mb-12 reveal">
+                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 01. Profil</p>
                 <h2 class="text-3xl font-bold text-white">Tentang Saya</h2>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
                 <!-- Main Bio Card -->
                 <div class="lg:col-span-2 p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
                     <div>
@@ -150,24 +216,28 @@
                         </p>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap gap-6 text-sm">
+                    <div class="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-5 text-sm">
                         <div>
-                            <span class="block text-slate-500 text-xs">Institusi</span>
+                            <span class="block text-slate-500 text-xs mb-0.5">Institusi</span>
                             <span class="font-semibold text-slate-200">Universitas Pamulang</span>
                         </div>
                         <div>
-                            <span class="block text-slate-500 text-xs">Pendidikan</span>
-                            <span class="font-semibold text-slate-200">Lulusan S1 Teknik Informatika</span>
+                            <span class="block text-slate-500 text-xs mb-0.5">Pendidikan</span>
+                            <span class="font-semibold text-slate-200">S1 Teknik Informatika</span>
                         </div>
                         <div>
-                            <span class="block text-slate-500 text-xs">Pengalaman Magang</span>
-                            <span class="font-semibold text-slate-200">IT Software Developer & System Analyst</span>
+                            <span class="block text-slate-500 text-xs mb-0.5">Domisili</span>
+                            <span class="font-semibold text-slate-200">Rangkasbitung, Banten</span>
+                        </div>
+                        <div>
+                            <span class="block text-slate-500 text-xs mb-0.5">Preferensi Kerja</span>
+                            <span class="font-semibold text-emerald-400">Full-Time (WFO)</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Highlight Stats Card -->
-                <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/40 border border-slate-800 flex flex-col justify-between gap-6">
+                <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/40 border border-slate-800 flex flex-col justify-between gap-5">
                     <div class="p-5 rounded-xl bg-slate-950/70 border border-slate-800/80">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-mono text-slate-400">Indeks Prestasi Kumulatif</span>
@@ -191,8 +261,88 @@
                             <span class="text-xs font-mono text-slate-400">Kesiapan Kerja</span>
                             <i class="bi bi-check-circle text-emerald-400"></i>
                         </div>
-                        <div class="text-lg font-bold text-white">Siap Kerja Full-Time (WFO)</div>
-                        <p class="text-xs text-slate-400 mt-1">Siap wawancara & tes teknis</p>
+                        <div class="text-lg font-bold text-white">Siap Wawancara & Tes Teknis</div>
+                        <p class="text-xs text-slate-400 mt-1">Tersedia untuk bergabung segera</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Certification Section -->
+    <section id="experience" class="py-20 border-t border-slate-800/60 bg-slate-950/40 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-12 reveal">
+                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 02. Riwayat</p>
+                <h2 class="text-3xl font-bold text-white">Pengalaman & Sertifikasi</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+                <!-- Experience Timeline -->
+                <div class="lg:col-span-2 p-7 rounded-2xl bg-slate-900/60 border border-slate-800">
+                    <ol class="relative border-l border-slate-800 space-y-8 pl-6">
+                        <li class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-sky-400 ring-4 ring-slate-900"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                                <h3 class="text-base font-bold text-white">IT Software Developer Intern</h3>
+                                <span class="text-xs font-mono text-sky-400">Sep – Nov 2025</span>
+                            </div>
+                            <p class="text-xs font-medium text-slate-300 mb-2">Toko Perabotan Cahaya Subur</p>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Mengembangkan sistem web digitalisasi pencatatan stok barang masuk dan keluar untuk menggantikan pencatatan manual dan mempermudah pelaporan inventaris operasional.
+                            </p>
+                        </li>
+
+                        <li class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-indigo-400 ring-4 ring-slate-900"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                                <h3 class="text-base font-bold text-white">IT System Analyst Intern</h3>
+                                <span class="text-xs font-mono text-indigo-400">Mei – Jul 2025</span>
+                            </div>
+                            <p class="text-xs font-medium text-slate-300 mb-2">PT Andromeda Multi Teknotama</p>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Melakukan evaluasi komparatif terhadap berbagai platform <em class="text-slate-300">low-code</em> serta menyusun laporan rekomendasi teknis sebagai bahan pertimbangan pengembangan sistem.
+                            </p>
+                        </li>
+
+                        <li class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-slate-900"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                                <h3 class="text-base font-bold text-white">Field Collection</h3>
+                                <span class="text-xs font-mono text-emerald-400">Feb – Agu 2024</span>
+                            </div>
+                            <p class="text-xs font-medium text-slate-300 mb-2">PT Summit Oto Finance</p>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Menjalankan operasional penagihan lapangan sesuai target serta menyusun laporan Key Performance Indicator (KPI) secara berkala.
+                            </p>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Education & Certification -->
+                <div class="space-y-5">
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center text-lg mb-4">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 uppercase">Pendidikan</span>
+                        <h3 class="text-base font-bold text-white mt-1">S1 Teknik Informatika</h3>
+                        <p class="text-sm text-slate-300 mt-0.5">Universitas Pamulang</p>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                            IPK <strong class="text-slate-200">3.41 / 4.00</strong>. Skripsi: Sistem Pendukung Keputusan (SPK) berbasis web menggunakan metode <span class="text-slate-300">WASPAS</span> & pemodelan UML.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg mb-4">
+                            <i class="bi bi-patch-check-fill"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 uppercase">Sertifikasi (2026)</span>
+                        <h3 class="text-base font-bold text-white mt-1">Administrasi Jaringan</h3>
+                        <p class="text-sm text-slate-300 mt-0.5">LSP Universitas Pamulang</p>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                            Sertifikasi kompetensi profesi bidang <em class="text-slate-300">Network Administration</em>.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -200,14 +350,14 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-20 border-t border-slate-800/60 bg-slate-950/40">
+    <section id="skills" class="py-20 border-t border-slate-800/60 scroll-mt-20">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="mb-12">
-                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 02. Tech Stack</p>
+            <div class="mb-12 reveal">
+                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 03. Tech Stack</p>
                 <h2 class="text-3xl font-bold text-white">Keahlian Teknis & Analisis</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
                 <!-- Web & Backend Development -->
                 <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 card-hover">
                     <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 text-2xl mb-5">
@@ -273,22 +423,38 @@
     </section>
 
     <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20 border-t border-slate-800/60">
+    <section id="portfolio" class="py-20 border-t border-slate-800/60 bg-slate-950/40 scroll-mt-20">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 reveal">
                 <div>
-                    <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 03. Karya Pilihan</p>
-                    <h2 class="text-3xl font-bold text-white">Proyek Web Unggulan</h2>
+                    <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 04. Karya Pilihan</p>
+                    <h2 class="text-3xl font-bold text-white">Proyek Web & Backend</h2>
                 </div>
                 <a href="https://github.com/khoirulumam12" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-400 hover:text-sky-400 transition flex items-center gap-2">
                     Lihat semua repositori di GitHub <i class="bi bi-arrow-up-right"></i>
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8 reveal" role="tablist" aria-label="Filter kategori proyek">
+                <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-sky-500 text-slate-950 border border-sky-500" aria-pressed="true">
+                    Semua (4)
+                </button>
+                <button type="button" data-filter="backend" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-900/70 text-slate-300 border border-slate-800 hover:border-cyan-500/40 hover:text-white" aria-pressed="false">
+                    Go & Backend (1)
+                </button>
+                <button type="button" data-filter="php" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-900/70 text-slate-300 border border-slate-800 hover:border-sky-500/40 hover:text-white" aria-pressed="false">
+                    PHP & Web (2)
+                </button>
+                <button type="button" data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-900/70 text-slate-300 border border-slate-800 hover:border-emerald-500/40 hover:text-white" aria-pressed="false">
+                    E-Commerce (1)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal" id="projectGrid">
 
                 <!-- Project 1: Uptime & API Monitor -->
-                <article class="rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
+                <article data-category="backend" class="project-card rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
                     <div>
                         <div class="relative aspect-video bg-slate-800 overflow-hidden group">
                             <img
@@ -304,6 +470,9 @@
                             </div>
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur text-cyan-400 text-xs font-mono border border-slate-700">
                                 Go • Backend
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-emerald-500/15 backdrop-blur text-emerald-300 text-[11px] font-mono border border-emerald-500/30">
+                                Unggulan
                             </span>
                         </div>
 
@@ -326,16 +495,20 @@
                         <a href="https://github.com/khoirulumam12/uptime-monitor" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold text-center transition flex items-center justify-center gap-2">
                             <i class="bi bi-github"></i> Source Code
                         </a>
+                        <a href="case-study-uptime.html" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-400 hover:text-slate-950 border border-cyan-500/30 text-xs font-semibold text-center transition flex items-center justify-center gap-2">
+                            <i class="bi bi-journal-text"></i> Studi Kasus
+                        </a>
                     </div>
                 </article>
 
                 <!-- Project 2: Sistem Inventaris -->
-                <article class="rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
+                <article data-category="php" class="project-card rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
                     <div>
                         <div class="relative aspect-video bg-slate-800 overflow-hidden group">
                             <img
                                 src="assets/img/portfolio/thumbnails/inventaris-thumb.jpg"
                                 alt="Sistem Inventaris Gudang"
+                                loading="lazy"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                             />
@@ -369,12 +542,13 @@
                 </article>
 
                 <!-- Project 3: Sistem Pendukung Keputusan (WASPAS) -->
-                <article class="rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
+                <article data-category="php" class="project-card rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
                     <div>
                         <div class="relative aspect-video bg-slate-800 overflow-hidden group">
                             <img
                                 src="assets/img/portfolio/thumbnails/spk-thumb.jpg"
                                 alt="Sistem Pendukung Keputusan Metode WASPAS"
+                                loading="lazy"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                             />
@@ -408,12 +582,13 @@
                 </article>
 
                 <!-- Project 4: E-Commerce Toko Dunia Anak -->
-                <article class="rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
+                <article data-category="ecommerce" class="project-card rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden flex flex-col justify-between card-hover">
                     <div>
                         <div class="relative aspect-video bg-slate-800 overflow-hidden group">
                             <img
                                 src="assets/img/portfolio/thumbnails/ecommerce-thumb.jpg"
                                 alt="Website E-Commerce Toko Dunia Anak"
+                                loading="lazy"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                             />
@@ -429,7 +604,7 @@
                         <div class="p-6">
                             <h3 class="text-xl font-bold text-white mb-2">Website E-Commerce Toko Dunia Anak</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                Pengembangan dan konfigurasi toko online berbasis web lengkap dengan lokalisasi mata uang Rupiah, variasi produk, manajemen kategori, serta optimasi tampilan.
+                                Pengembangan dan konfigurasi kolaboratif toko online berbasis web lengkap dengan lokalisasi mata uang Rupiah, variasi produk, manajemen kategori, serta optimasi tampilan.
                             </p>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">OpenCart</span>
@@ -451,10 +626,10 @@
     </section>
 
     <!-- Contact & CTA Section -->
-    <section id="contact" class="py-20 border-t border-slate-800/60 bg-slate-950/50">
+    <section id="contact" class="py-20 border-t border-slate-800/60 bg-slate-950/50 scroll-mt-20">
         <div class="max-w-5xl mx-auto px-6">
-            <div class="p-8 md:p-12 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 text-center">
-                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-3">// 04. Mari Terhubung</p>
+            <div class="p-8 md:p-12 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/40 border border-slate-800 text-center reveal">
+                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-3">// 05. Mari Terhubung</p>
                 <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">
                     Tertarik Merekrut Saya untuk Tim Anda?
                 </h2>
@@ -469,7 +644,7 @@
                             <span class="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center text-lg">
                                 <i class="bi bi-envelope-fill"></i>
                             </span>
-                            <button onclick="copyEmail()" id="copyBtn" class="text-xs font-mono text-slate-400 hover:text-sky-400 transition">
+                            <button type="button" onclick="copyEmail()" id="copyBtn" class="text-xs font-mono text-slate-400 hover:text-sky-400 transition">
                                 Salin Email
                             </button>
                         </div>
@@ -525,25 +700,128 @@
         </div>
     </footer>
 
-    <!-- Simple Interactive Script -->
+    <!-- Back to Top Button -->
+    <button id="backToTop" type="button" aria-label="Kembali ke atas" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-sky-400 hover:border-sky-500/50 shadow-lg backdrop-blur transition-all duration-300 opacity-0 pointer-events-none translate-y-2 flex items-center justify-center">
+        <i class="bi bi-arrow-up text-lg"></i>
+    </button>
+
+    <!-- Interactive Script -->
     <script>
-        // Toggle Mobile Menu
+        // Toggle Mobile Menu + auto-close saat link diklik
         const menuBtn = document.getElementById('menuBtn');
+        const menuIcon = document.getElementById('menuIcon');
         const mobileMenu = document.getElementById('mobileMenu');
+
+        function setMobileMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuIcon.className = open ? 'bi bi-x-lg' : 'bi bi-list';
+        }
+
         menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.contains('hidden');
+            setMobileMenu(isHidden);
         });
 
-        // Copy Email Function
-        function copyEmail() {
-            navigator.clipboard.writeText('khoirulumam1217@gmail.com');
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        // Copy Email dengan fallback browser non-HTTPS
+        async function copyEmail() {
+            const email = 'khoirulumam1217@gmail.com';
             const btn = document.getElementById('copyBtn');
-            btn.textContent = 'Tersalin ✓';
-            btn.classList.add('text-emerald-400');
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(email);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = email;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                btn.textContent = 'Tersalin ✓';
+                btn.classList.add('text-emerald-400');
+            } catch {
+                btn.textContent = 'Gagal salin';
+                btn.classList.add('text-rose-400');
+            }
             setTimeout(() => {
                 btn.textContent = 'Salin Email';
-                btn.classList.remove('text-emerald-400');
+                btn.classList.remove('text-emerald-400', 'text-rose-400');
             }, 2000);
+        }
+
+        // Filter Proyek
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const activeClasses = ['bg-sky-500', 'text-slate-950', 'border-sky-500'];
+        const idleClasses = ['bg-slate-900/70', 'text-slate-300', 'border-slate-800'];
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                filterButtons.forEach((b) => {
+                    const isActive = b === btn;
+                    b.setAttribute('aria-pressed', String(isActive));
+                    activeClasses.forEach((c) => b.classList.toggle(c, isActive));
+                    idleClasses.forEach((c) => b.classList.toggle(c, !isActive));
+                });
+
+                projectCards.forEach((card) => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const show = window.scrollY > 400;
+            backToTop.classList.toggle('opacity-0', !show);
+            backToTop.classList.toggle('pointer-events-none', !show);
+            backToTop.classList.toggle('translate-y-2', !show);
+        }, { passive: true });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll Spy Navbar & Progressive Reveal Animation
+        if ('IntersectionObserver' in window) {
+            const navLinks = document.querySelectorAll('[data-nav]');
+            const spyObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach((link) => {
+                            link.classList.toggle('nav-link-active', link.dataset.nav === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -50% 0px' });
+
+            document.querySelectorAll('section[id]').forEach((sec) => spyObserver.observe(sec));
+
+            const revealEls = document.querySelectorAll('.reveal');
+            revealEls.forEach((el) => el.classList.add('reveal-hidden'));
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('reveal-hidden');
+                        entry.target.classList.add('reveal-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealEls.forEach((el) => revealObserver.observe(el));
         }
     </script>
 </body>
