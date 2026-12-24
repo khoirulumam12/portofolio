@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Studi Kasus Uptime & API Monitor berbasis Go (Gin), MySQL, Goroutines, Telegram API, dan Docker oleh Khoirul Umam." />
+    <meta name="author" content="Khoirul Umam" />
+    <title>Studi Kasus: Uptime & API Monitor — Khoirul Umam</title>
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#090d16',
+                        card: '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f3f4f6;
+        }
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.14) 0%, rgba(9, 13, 22, 0) 65%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
+                Khoirul<span class="text-sky-400">.dev</span>
+            </a>
+
+            <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="index.html#portfolio" class="text-slate-300 hover:text-sky-400 transition flex items-center gap-1.5">
+                    <i class="bi bi-arrow-left"></i> Kembali ke Portofolio
+                </a>
+                <a href="https://github.com/khoirulumam12/uptime-monitor" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition font-semibold text-xs">
+                    <i class="bi bi-github"></i> Repositori
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-32 pb-12 hero-glow">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-5">
+                <i class="bi bi-activity"></i> Studi Kasus • Backend Engineering
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                Uptime & API Monitor
+            </h1>
+
+            <p class="max-w-3xl text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
+                Layanan pemantau ketersediaan website dan endpoint REST API berbasis <strong class="text-slate-200 font-semibold">Go (Gin)</strong> dan <strong class="text-slate-200 font-semibold">MySQL</strong> yang mengecek banyak target secara paralel menggunakan Goroutine & Channel, mengirim alert Telegram otomatis hanya saat status berubah, serta dirancang siap produksi dengan <em class="text-slate-200">graceful shutdown</em>, unit test, dan Docker.
+            </p>
+
+            <!-- Meta Info Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="block text-[11px] font-mono text-slate-500 uppercase mb-1">Peran</span>
+                    <span class="text-sm font-semibold text-white">Solo Backend & Web</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="block text-[11px] font-mono text-slate-500 uppercase mb-1">Periode</span>
+                    <span class="text-sm font-semibold text-white">Desember 2026</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="block text-[11px] font-mono text-slate-500 uppercase mb-1">Stack Utama</span>
+                    <span class="text-sm font-semibold text-cyan-400">Go, Gin, MySQL</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="block text-[11px] font-mono text-slate-500 uppercase mb-1">Deployment</span>
+                    <span class="text-sm font-semibold text-emerald-400">Docker Compose</span>
+                </div>
+            </div>
+
+            <!-- Screenshot Preview -->
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/70 shadow-2xl">
+                <div class="flex items-center gap-2 px-4 py-3 border-b border-slate-800 bg-slate-950/70">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                    <span class="ml-2 text-xs font-mono text-slate-500">uptime-monitor — Status Page Dashboard</span>
+                </div>
+                <img
+                    src="https://raw.githubusercontent.com/khoirulumam12/uptime-monitor/main/docs/dashboard.png"
+                    alt="Tampilan Dashboard Uptime & API Monitor"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    class="w-full h-auto object-cover"
+                />
+                <div class="hidden h-64 bg-slate-900 items-center justify-center flex-col gap-2 text-cyan-400">
+                    <i class="bi bi-activity text-4xl"></i>
+                    <span class="text-xs font-mono text-slate-400">Preview dashboard tersedia di repositori GitHub</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- 01. Latar Belakang & Tujuan -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-7 rounded-2xl bg-slate-900/60 border border-slate-800">
+                <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 01. Masalah</p>
+                <h2 class="text-xl font-bold text-white mb-3">Deteksi Downtime Lambat & Blocking</h2>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Pengecekan status website dan API secara manual membuat <em class="text-slate-200">downtime</em> maupun lonjakan latensi sering terlambat diketahui. Pengecekan berurutan (sinkron) juga rawan macet jika satu target lambat atau <em class="text-slate-200">timeout</em>, sehingga menghambat pengecekan target lainnya.
+                </p>
+            </div>
+            <div class="p-7 rounded-2xl bg-slate-900/60 border border-slate-800">
+                <p class="text-emerald-400 font-mono text-xs uppercase tracking-widest mb-2">// 02. Solusi</p>
+                <h2 class="text-xl font-bold text-white mb-3">Scheduler Konkuren & Alert Real-Time</h2>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Membangun Status Page dengan <em class="text-slate-200">background worker</em> Go yang mengeksekusi pengecekan HTTP secara paralel lewat Goroutine, menyalurkan hasil melalui <em class="text-slate-200">buffered Channel</em> ke penulisan database MySQL, lalu mengirim notifikasi Telegram otomatis setiap terjadi transisi status <span class="font-mono text-rose-400">DOWN</span> atau pulih <span class="font-mono text-emerald-400">UP</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- 02. Arsitektur & Alur Data -->
+        <section>
+            <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 03. Arsitektur Sistem</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Alur Concurrency & Penyimpanan</h2>
+
+            <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-xs font-mono text-cyan-400">01. Scheduler</span>
+                        <h3 class="font-bold text-white mt-1 mb-1.5 text-sm">Ticker 5 Detik</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Membaca monitor aktif dari MySQL dan memilih target yang sudah melewati <code class="text-slate-300">interval_detik</code>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-xs font-mono text-sky-400">02. Worker Pool</span>
+                        <h3 class="font-bold text-white mt-1 mb-1.5 text-sm">Goroutine Paralel</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">1 Goroutine per target menjalankan HTTP GET (<code class="text-slate-300">timeout 10s</code>) dengan dukungan <code class="text-slate-300">context</code>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-xs font-mono text-indigo-400">03. Consumer</span>
+                        <h3 class="font-bold text-white mt-1 mb-1.5 text-sm">Buffered Channel (100)</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Consumer tunggal menyimpan riwayat ke <code class="text-slate-300">check_logs</code> dan memperbarui <code class="text-slate-300">monitors</code>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-xs font-mono text-emerald-400">04. Notifier</span>
+                        <h3 class="font-bold text-white mt-1 mb-1.5 text-sm">Telegram Alert</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Mengirim pesan non-blocking jika status berubah ke <code class="text-rose-300">DOWN</code> atau pulih <code class="text-emerald-300">DOWN → UP</code>.</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-400">
+                    <div>
+                        <span class="font-semibold text-slate-200 block mb-1">Skema Tabel <code class="font-mono text-sky-400">monitors</code></span>
+                        Menyimpan nama, URL, interval pengecekan, status aktif/jeda, <code class="font-mono">status_terakhir</code>, HTTP code, dan response time terakhir.
+                    </div>
+                    <div>
+                        <span class="font-semibold text-slate-200 block mb-1">Skema Tabel <code class="font-mono text-sky-400">check_logs</code></span>
+                        Menyimpan riwayat tiap pengecekan dengan <code class="font-mono">FOREIGN KEY ... ON DELETE CASCADE</code> serta indeks komposit <code class="font-mono">(monitor_id, checked_at)</code> untuk kueri log cepat.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Keputusan Teknis & Tantangan -->
+        <section>
+            <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 04. Keputusan Teknis</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Tantangan & Implementasi Penting</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg mb-4">
+                        <i class="bi bi-bell-slash"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Alert Anti-Spam & Keamanan Token</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Status lama dibaca dari database sebelum di-update sehingga error berulang tidak membanjiri Telegram, dan monitor baru yang langsung <span class="font-mono text-emerald-400">UP</span> tidak memicu alert. Teks pesan di-escape dengan <code class="font-mono text-slate-300">html.EscapeString</code>, sementara error log sengaja tidak mencetak URL endpoint penuh agar bot token tidak bocor ke log server.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-4">
+                        <i class="bi bi-power"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Graceful Shutdown Tanpa Alert Palsu</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Menangkap sinyal <code class="font-mono text-slate-300">SIGINT</code>/<code class="font-mono text-slate-300">SIGTERM</code> menggunakan <code class="font-mono text-slate-300">signal.NotifyContext</code>. Urutan penutupan: hentikan request HTTP baru (timeout 10 detik) → tunggu seluruh worker selesai (<code class="font-mono text-slate-300">workerWG.Wait()</code>) → tutup channel → tunggu consumer selesai → tutup koneksi MySQL. Request yang terputus karena shutdown diabaikan agar tidak memicu alert <span class="font-mono text-rose-400">DOWN</span> palsu.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg mb-4">
+                        <i class="bi bi-check2-square"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Unit Testing dengan <code class="font-mono">httptest</code></h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Logika inti di <code class="font-mono text-slate-300">monitor/checker_test.go</code> diuji tanpa ketergantungan internet maupun MySQL menggunakan <code class="font-mono text-slate-300">httptest.NewServer</code>. Mencakup skenario status <code class="font-mono text-emerald-400">UP</code> (verifikasi header <code class="font-mono">User-Agent</code>), HTTP error <code class="font-mono">404</code>/<code class="font-mono">500</code>, URL tidak valid, pembatalan <code class="font-mono">context</code>, dan pemotongan pesan error 250 karakter.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg mb-4">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Containerization & Multi-Environment</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Seluruh konfigurasi (<code class="font-mono text-slate-300">APP_ADDR</code>, kredensial MySQL, Telegram) dibaca dari environment variable. Menggunakan multi-stage <code class="font-mono text-slate-300">Dockerfile</code> (<code class="font-mono">golang:alpine</code> → <code class="font-mono">alpine:latest</code> dengan <code class="font-mono">ca-certificates</code> &amp; <code class="font-mono">tzdata</code> WIB) serta <code class="font-mono text-slate-300">docker-compose.yml</code> dengan <code class="font-mono">healthcheck</code> MySQL di port host <code class="font-mono">3307</code> agar tidak bentrok dengan XAMPP.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Endpoint REST API -->
+        <section>
+            <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 05. Kontrak API</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Endpoint REST API</h2>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-950/80 text-slate-400 font-mono text-xs uppercase border-b border-slate-800">
+                        <tr>
+                            <th class="px-5 py-3.5">Method</th>
+                            <th class="px-5 py-3.5">Endpoint</th>
+                            <th class="px-5 py-3.5">Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-xs font-semibold">GET</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/health</td>
+                            <td class="px-5 py-3.5 text-slate-400">Status kesehatan server dan koneksi database</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-xs font-semibold">GET</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/monitors</td>
+                            <td class="px-5 py-3.5 text-slate-400">Daftar seluruh monitor beserta ringkasan &amp; persentase uptime</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 font-mono text-xs font-semibold">POST</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/monitors</td>
+                            <td class="px-5 py-3.5 text-slate-400">Tambah monitor baru (validasi JSON + cek pertama otomatis)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono text-xs font-semibold">PUT</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/monitors/:id</td>
+                            <td class="px-5 py-3.5 text-slate-400">Perbarui data monitor atau status aktif/jeda</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-mono text-xs font-semibold">DELETE</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/monitors/:id</td>
+                            <td class="px-5 py-3.5 text-slate-400">Hapus monitor beserta riwayat log (<code class="font-mono text-xs">CASCADE</code>)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-xs font-semibold">GET</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/monitors/:id/logs</td>
+                            <td class="px-5 py-3.5 text-slate-400">Ambil 30 riwayat pengecekan terakhir</td>
+                        </tr>
+                        <tr>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 font-mono text-xs font-semibold">POST</span></td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-white">/api/monitors/:id/check</td>
+                            <td class="px-5 py-3.5 text-slate-400">Jalankan pengecekan manual secara langsung</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 05. Pengembangan Selanjutnya -->
+        <section class="p-7 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <p class="text-sky-400 font-mono text-xs uppercase tracking-widest mb-2">// 06. Evaluasi & Roadmap</p>
+            <h2 class="text-xl font-bold text-white mb-4">Pelajaran & Rencana Pengembangan</h2>
+            <ul class="space-y-3 text-sm text-slate-400">
+                <li class="flex items-start gap-2.5">
+                    <i class="bi bi-check-circle-fill text-emerald-400 mt-0.5"></i>
+                    <span><strong class="text-slate-200">Validasi Kata Kunci HTML:</strong> Menambahkan pengecekan isi respons agar status <code class="font-mono text-xs">200 OK</code> dari halaman proteksi JavaScript (seperti hosting gratis) tidak terbaca sebagai <code class="font-mono text-xs">UP</code> semu.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i class="bi bi-check-circle-fill text-emerald-400 mt-0.5"></i>
+                    <span><strong class="text-slate-200">Autentikasi Admin:</strong> Menambahkan login JWT/session untuk membatasi aksi tambah, edit, dan hapus monitor saat dipublikasikan ke internet.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i class="bi bi-check-circle-fill text-emerald-400 mt-0.5"></i>
+                    <span><strong class="text-slate-200">CI Pipeline:</strong> Menambahkan GitHub Actions agar <code class="font-mono text-xs">go vet ./...</code> dan <code class="font-mono text-xs">go test ./...</code> berjalan otomatis di setiap push.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- CTA -->
+        <section class="p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/40 border border-slate-800 text-center">
+            <h2 class="text-2xl font-extrabold text-white mb-3">Ingin Meninjau Kode Lengkapnya?</h2>
+            <p class="text-sm text-slate-400 max-w-xl mx-auto mb-6">
+                Seluruh kode sumber, unit test, skema database, dan konfigurasi Docker tersedia secara publik di GitHub.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="https://github.com/khoirulumam12/uptime-monitor" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition inline-flex items-center justify-center gap-2">
+                    <i class="bi bi-github"></i> Buka di GitHub
+                </a>
+                <a href="index.html#contact" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm transition inline-flex items-center justify-center gap-2">
+                    <i class="bi bi-envelope"></i> Hubungi Saya
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Khoirul Umam. All rights reserved.</p>
+            <a href="index.html" class="font-mono hover:text-sky-400 transition">&larr; Kembali ke khoirulumam12.github.io/portofolio</a>
+        </div>
+    </footer>
+
+</body>
+</html>
